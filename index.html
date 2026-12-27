@@ -87,7 +87,7 @@ html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 <p style="margin: 0; flex: 1 1 380px; max-width: 540px; font-size: 20px; line-height: 1.5; color: #c3c7dc; text-wrap: pretty">DreamCapture is a screen recorder, screenshot tool and video editor in one Mac app. It zooms in where you click, cuts your silences and blurs private details.</p>
 <div style="display: flex; flex-direction: column; gap: 12px">
 <a href="https://github.com/aungmonchan/DreamCapture/releases/latest/download/DreamCapture.dmg" data-dl style="background: #a9b6ff; color: #07080f; text-decoration: none; font-weight: 600; font-size: 18px; padding: 16px 30px; border-radius: 999px; text-align: center"><span class="mac">Download for Mac</span><span class="ph">Send the link to my Mac</span></a>
-<span style="font-size: 14px; color: #a2a8c4; text-align: center"><span class="ph">DreamCapture runs on a Mac. Open the link there to download it.<br></span>Version <span data-version>1.0.2</span> for macOS 15 or later, Apple chip (M1 or newer)</span>
+<span style="font-size: 14px; color: #a2a8c4; text-align: center"><span class="ph">DreamCapture runs on a Mac. Open the link there to download it.<br></span>Version <span data-version>1.0.3</span> for macOS 15 or later, Apple chip (M1 or newer)</span>
 </div>
 </div>
 </div>
@@ -230,7 +230,7 @@ html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 <section class="gap" style="margin-top: 160px; background: #a9b6ff; color: #07080f">
 <div style="max-width: 1240px; margin: 0 auto; padding: 96px 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 28px 80px; align-items: end">
 <h2 style="margin: 0; flex: 1 1 480px; font-size: clamp(38px, 5.6vw, 78px); line-height: .99; letter-spacing: -.045em; font-weight: 600; text-wrap: balance">Your recordings stay on your Mac</h2>
-<p style="margin: 0; flex: 1 1 340px; max-width: 480px; font-size: 19px; text-wrap: pretty">Noise reduction, text recognition and camera background blur all run on your own computer. Nothing you record is uploaded, and there is no account to create. The app goes online only to check for updates.</p>
+<p style="margin: 0; flex: 1 1 340px; max-width: 480px; font-size: 19px; text-wrap: pretty">Noise reduction, text recognition and camera background blur all run on your own computer. Nothing you record is uploaded, and there is no account to create. The app goes online to check for updates, to fetch news from its makers, and to send anonymous counts of which features are used. You can turn the counts off in Preferences.</p>
 </div>
 </section>
 
@@ -247,18 +247,27 @@ html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 <img src="img/icon.png" width="256" height="256" loading="lazy" alt="DreamCapture app icon" style="width: 128px; height: 128px">
 <h2 style="margin: 20px auto 0; max-width: 16ch; font-size: clamp(38px, 5.6vw, 78px); line-height: 1; letter-spacing: -.045em; font-weight: 600; text-wrap: balance">Make your next video today</h2>
 <a href="https://github.com/aungmonchan/DreamCapture/releases/latest/download/DreamCapture.dmg" data-dl style="display: inline-block; margin-top: 34px; background: #a9b6ff; color: #07080f; text-decoration: none; font-weight: 600; font-size: 18px; padding: 16px 32px; border-radius: 999px"><span class="mac">Download for Mac</span><span class="ph">Send the link to my Mac</span></a>
-<p style="margin: 16px 0 0; font-size: 14px; color: #a2a8c4"><span class="ph">DreamCapture runs on a Mac. Open the link there to download it.<br></span>Version <span data-version>1.0.2</span> for macOS 15 or later, Apple chip (M1 or newer)</p>
+<p style="margin: 16px 0 0; font-size: 14px; color: #a2a8c4"><span class="ph">DreamCapture runs on a Mac. Open the link there to download it.<br></span>Version <span data-version>1.0.3</span> for macOS 15 or later, Apple chip (M1 or newer)</p>
 </section>
 </main>
 
 <footer style="border-top: 1px solid #20243c">
-<div style="max-width: 1240px; margin: 0 auto; padding: 26px 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 10px 28px; justify-content: space-between; font-size: 15px; color: #a2a8c4"><span>DreamCapture by Aung Mon Chan</span><a href="https://github.com/aungmonchan/DreamCapture/releases/latest" style="color: #c3c7dc">Version <span data-version>1.0.2</span>: what's new</a></div>
+<div style="max-width: 1240px; margin: 0 auto; padding: 26px 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 10px 28px; justify-content: space-between; font-size: 15px; color: #a2a8c4"><span>DreamCapture by Aung Mon Chan. This page counts visits without cookies.</span><a href="https://github.com/aungmonchan/DreamCapture/releases/latest" style="color: #c3c7dc">Version <span data-version>1.0.3</span>: what's new</a></div>
 </footer>
 </div>
 <div id="toast" role="status"></div>
 <script>
 (function(){
 var $=function(s){return document.querySelector(s)},all=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+var hit=function(ev){
+ if(location.hostname!=='dreamcapture.app'||navigator.globalPrivacyControl||navigator.doNotTrack==='1')return;
+ var ref='';try{ref=new URL(document.referrer).hostname.replace(/^www\./,'')}catch(e){}
+ if(ref==='dreamcapture.app')ref='';
+ var d=document.documentElement.classList.contains('phone')?'phone':/Macintosh/.test(navigator.userAgent)?'mac':'other';
+ try{fetch('https://dreamcapture-stats.pages.dev/e',{method:'POST',mode:'no-cors',credentials:'omit',keepalive:true,referrerPolicy:'no-referrer',body:JSON.stringify({src:'web',ev:ev,ref:ref,s:(new URLSearchParams(location.search).get('from')||'').toLowerCase(),dev:d})}).catch(function(){})}catch(e){}
+};
+hit('visit');
+if(!document.documentElement.classList.contains('phone'))all('[data-dl]').forEach(function(a){a.addEventListener('click',function(){hit('download')})});
 var info={"zoom": ["It zooms in where you click", "DreamCapture knows where you clicked, so it moves in and back out for you. Drag, resize or delete any zoom on the timeline."], "bg": ["Give it a proper frame", "Choose a background, then set the padding, corners and shadow. Or use your own picture."], "cut": ["Drop the dead air", "One click finds the pauses in your voice and removes them. It can keep the ones where you were clicking or typing."], "blur": ["Hide what viewers shouldn’t see", "Switch it on and it finds account numbers, emails, wallet addresses and API keys, then blurs them. Check the video before you post it."]},looks=["radial-gradient(75% 95% at 8% 100%, #3d49d8, transparent 72%), radial-gradient(75% 95% at 95% 0%, #5a22c8, transparent 72%), #05060f", "radial-gradient(75% 95% at 8% 100%, #2b8476, transparent 72%), radial-gradient(75% 95% at 95% 0%, #3f8f45, transparent 72%), #04100e", "radial-gradient(75% 95% at 5% 5%, #5d2bd6, transparent 74%), radial-gradient(75% 95% at 95% 100%, #d23c86, transparent 74%), #0b0216", "radial-gradient(75% 95% at 8% 100%, #b0412c, transparent 72%), radial-gradient(75% 95% at 95% 0%, #cf6420, transparent 72%), #120705", "radial-gradient(75% 95% at 8% 100%, #6c9aa0, transparent 72%), radial-gradient(75% 95% at 95% 0%, #4a90c4, transparent 72%), #050b12", "radial-gradient(75% 95% at 8% 100%, #c236a0, transparent 72%), radial-gradient(75% 95% at 95% 0%, #8c1f78, transparent 72%), #10040e", "radial-gradient(75% 95% at 8% 100%, #aebcff, transparent 72%), radial-gradient(75% 95% at 95% 0%, #f3c3d6, transparent 72%), #f2f4ff", "radial-gradient(75% 95% at 8% 100%, #7a5a14, transparent 72%), radial-gradient(75% 95% at 95% 0%, #c1932b, transparent 72%), #0e0a02"];
 var labels={zoom:['Turn zoom on','Turn zoom off'],cut:['Remove the silences','Bring the silences back'],blur:['Turn blur on','Turn blur off']};
 var tab='zoom',on={zoom:true,cut:false,blur:true},t=$('#try'),stage=$('.stage');
@@ -284,7 +293,7 @@ if(document.documentElement.classList.contains('phone')){
   if(navigator.clipboard)navigator.clipboard.writeText(url).then(function(){say('Link copied. Send it to yourself and open it on your Mac.',5000)},bad);else bad();
  };
  all('[data-dl]').forEach(function(a){a.href=url;a.setAttribute('role','button');a.onclick=function(e){
-  e.preventDefault();
+  e.preventDefault();hit('send');
   if(navigator.share)navigator.share({title:'DreamCapture for Mac',url:url}).catch(function(x){if(!x||x.name!=='AbortError')copy()});else copy();
  }});
 }
