@@ -45,7 +45,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #a9b6ff;outline-offset:3p
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 .tab{border:1px solid #2d3352;background:#121524;color:#dfe3f5}.tab svg{color:var(--c)}
 .tab[aria-pressed=true]{background:var(--c)!important;border-color:var(--c);color:#0a0b14}.tab[aria-pressed=true] svg{color:#0a0b14}
-.sw{border:2px solid #2d3352}.sw[aria-pressed=true]{border-color:#fff}
+@media (max-width:760px){.sws{max-width:none!important}.sws .sw{height:auto!important;aspect-ratio:3/2}}.sw{border:2px solid #2d3352}.sw[aria-pressed=true]{border-color:#fff}
 .when{display:none}
 .stage>.when{width:100%;justify-items:center}
 #try[data-tab=zoom] .when[data-for~=zoom],#try[data-tab=bg] .when[data-for~=bg],#try[data-tab=cut] .when[data-for~=cut],#try[data-tab=blur] .when[data-for~=blur]{display:grid}
@@ -159,7 +159,7 @@ html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 <h3 style="margin: 0; font-size: 30px; line-height: 1.12; letter-spacing: -.02em; font-weight: 600; text-wrap: balance" id="dt">It zooms in where you click</h3>
 <p style="margin: 0; color: #c3c7dc; text-wrap: pretty" id="dp">DreamCapture knows where you clicked, so it moves in and back out for you. Drag, resize or delete any zoom on the timeline.</p>
 <div class="when" data-for="bg">
-<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; max-width: 330px">
+<div class="sws" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; max-width: 330px">
 <button type="button" class="sw" data-bg="0" aria-label="Blue background" aria-pressed="false" style="height: 48px; border-radius: 10px; cursor: pointer; background: radial-gradient(75% 95% at 8% 100%, #3d49d8, transparent 72%), radial-gradient(75% 95% at 95% 0%, #5a22c8, transparent 72%), #05060f"></button>
 <button type="button" class="sw" data-bg="1" aria-label="Green background" aria-pressed="false" style="height: 48px; border-radius: 10px; cursor: pointer; background: radial-gradient(75% 95% at 8% 100%, #2b8476, transparent 72%), radial-gradient(75% 95% at 95% 0%, #3f8f45, transparent 72%), #04100e"></button>
 <button type="button" class="sw" data-bg="2" aria-label="Nebula background" aria-pressed="true" style="height: 48px; border-radius: 10px; cursor: pointer; background: radial-gradient(75% 95% at 5% 5%, #5d2bd6, transparent 74%), radial-gradient(75% 95% at 95% 100%, #d23c86, transparent 74%), #0b0216"></button>
