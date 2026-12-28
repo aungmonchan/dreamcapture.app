@@ -1,13 +1,79 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Support DreamCapture</title>
+<meta name="description" content="Leave a tip for DreamCapture.">
 <meta name="robots" content="noindex">
-<meta http-equiv="refresh" content="0;url=https://ko-fi.com/aungmonchan">
+<meta name="theme-color" content="#07080f">
 <link rel="icon" href="../img/icon.png">
-<style>html{color-scheme:dark;background:#07080f}body{margin:0;min-height:100vh;display:grid;place-items:center;font:17px/1.55 -apple-system,system-ui,sans-serif;color:#c3c7dc;text-align:center}a{color:#a9b6ff}</style>
+<link rel="preload" href="../fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Geist;src:url(../fonts/geist.woff2) format("woff2");font-weight:100 900;font-display:swap}
+html{color-scheme:dark;background:#07080f;scrollbar-width:thin;scrollbar-color:transparent transparent}html.bar{scrollbar-color:#3a4166 transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#07080f;color:#f3f4fb;font:17px/1.55 Geist,-apple-system,"Myanmar Sangam MN","Noto Sans Myanmar",system-ui,sans-serif;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+a{color:#a9b6ff}a:hover{color:#fff}
+:focus-visible{outline:2px solid #a9b6ff;outline-offset:3px}
+.wrap{width:100%;max-width:1240px;margin:0 auto;padding:0 24px;box-sizing:border-box}
+header .wrap{padding-top:22px;padding-bottom:22px}
+.logo{display:inline-flex;align-items:center;gap:12px;color:#f3f4fb;text-decoration:none;font-weight:600;font-size:18px}.logo img{width:36px;height:36px}
+main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:48px 90px;align-items:start;padding-top:72px!important;padding-bottom:120px!important}
+h1{margin:0;font-size:clamp(38px,5.2vw,70px);line-height:1;letter-spacing:-.042em;font-weight:600;text-wrap:balance}
+.lead{margin:24px 0 0;color:#c3c7dc;max-width:430px;text-wrap:pretty}
+.my{margin:14px 0 0;color:#a9b6ff;line-height:1.9}
+.pay{background:#121524;border-radius:28px;box-shadow:0 0 0 1px #2d3352;padding:30px;box-sizing:border-box}
+fieldset{border:0;margin:0 0 24px;padding:0;min-width:0}legend,label{display:block;font-weight:600;font-size:16px;padding:0;margin:0 0 10px}
+.kinds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:#0b0d18;border-radius:18px;padding:5px}
+.kinds label{margin:0;font-size:15px;font-weight:500;color:#c3c7dc;position:relative;cursor:pointer}
+.kinds input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer;width:100%;height:100%}
+.kinds span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:46px;border-radius:14px;padding:4px 8px;line-height:1.2}
+.kinds input:checked+span{background:#a9b6ff;color:#07080f;font-weight:600}.kinds input:focus-visible+span{outline:2px solid #fff;outline-offset:2px}
+textarea,.in{width:100%;box-sizing:border-box;background:#0b0d18;color:#f3f4fb;border:1px solid #2d3352;border-radius:16px;padding:14px 16px;font:inherit;margin:0 0 24px}
+textarea{min-height:170px;resize:vertical;line-height:1.6}textarea:focus,.in:focus{outline:2px solid #a9b6ff;outline-offset:0;border-color:transparent}::placeholder{color:#8a90ae;opacity:1}
+.opt{font-weight:400;color:#a2a8c4}
+.go{border:0;background:#f3f4fb;color:#07080f;font:600 17px/1 Geist,-apple-system,system-ui,sans-serif;padding:18px 30px;border-radius:999px;cursor:pointer}.go:hover{background:#fff}.go[disabled]{opacity:.55;cursor:default}
+.err{color:#ff9d9d;margin:0 0 16px}.err:empty{display:none}
+.note{margin:20px 0 0;font-size:14.5px;color:#a2a8c4;text-wrap:pretty}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.done h2{margin:0 0 8px;font-size:30px;letter-spacing:-.03em;font-weight:600}.done p{margin:0 0 24px;color:#c3c7dc}[hidden]{display:none!important}
+footer{border-top:1px solid #20243c;font-size:15px;color:#a2a8c4}footer .wrap{padding-top:26px;padding-bottom:26px;display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr);padding-top:28px!important;padding-bottom:72px!important;gap:32px}form,.done{padding:20px;border-radius:24px}.go{width:100%}.kinds label{font-size:14px}}
+.kinds{grid-template-columns:repeat(3,minmax(0,1fr));margin:0 0 28px}
+.pay section{text-align:center}.pay h2{margin:0;font-size:26px;letter-spacing:-.025em;font-weight:600}.pay p{margin:8px auto 22px;color:#c3c7dc;max-width:380px;text-wrap:pretty}.pay b{color:#f3f4fb;font-weight:600}
+.pay section[data-way=card]{padding:44px 0 34px}.qr{display:block;width:min(270px,100%);height:auto;margin:0 auto 22px;border-radius:20px;image-rendering:pixelated}
+a.go{display:inline-block;text-decoration:none;box-sizing:border-box}a.go:hover{color:#07080f}a.two{background:#1f2440;color:#f3f4fb}a.two:hover{background:#2d3352;color:#fff}.pay .small{margin:16px auto 0;font-size:14.5px;color:#a2a8c4}
+</style>
 </head>
-<body><p>Opening the Ko-fi page…<br><a href="https://ko-fi.com/aungmonchan">Go to ko-fi.com/aungmonchan</a></p></body>
+<body>
+<header><div class="wrap"><a class="logo" href="../"><img src="../img/icon.png" width="256" height="256" alt="">DreamCapture</a></div></header>
+<main class="wrap">
+<div>
+<h1>Help keep DreamCapture going</h1>
+<p class="lead">I'm Aung Mon Chan, and I make DreamCapture. If it saves you time, you can leave a tip of any size. It's optional, and the app works the same either way.</p>
+<p class="my" lang="my">ကျေးဇူးတင်ပါတယ်။</p>
+<p class="note">Sent one? <a href="../feedback/?about=question">Say hello</a> so I can thank you.</p>
+</div>
+<div class="pay">
+<fieldset style="margin:0"><legend>Choose how to pay</legend><div class="kinds"><label><input type="radio" name="way" value="card" checked><span>Card or PayPal</span></label><label><input type="radio" name="way" value="thai"><span>PromptPay</span></label><label><input type="radio" name="way" value="binance"><span>Binance Pay</span></label></div></fieldset>
+<section data-way="card"><h2>Card or PayPal</h2><p>Pay on Ko-fi, where you choose the amount. You don't need a Ko&#8209;fi account.</p><a class="go" href="https://ko-fi.com/aungmonchan">Open Ko-fi</a></section>
+<section data-way="thai" hidden><img class="qr" src="thai-qr.png" width="900" height="900" alt="PromptPay QR code for Aung Mon Chan"><h2>PromptPay</h2><p>Scan with any Thai banking app and type the amount. The name you see should be <b>Aung Mon Chan</b>.</p><a class="go two" href="thai-qr.png" download="DreamCapture-PromptPay.png">Save the QR code</a><p class="small">On your phone? Save it, then open it from your banking app's scanner.</p></section>
+<section data-way="binance" hidden><img class="qr" src="binance-qr.png" width="882" height="882" alt="Binance Pay QR code for DBS Myanmar"><h2>Binance Pay</h2><p>Scan in the Binance app. The name you see should be <b>DBS Myanmar</b>.</p><a class="go two" href="https://app.binance.com/qr/dplke64980a02a1945a2a4d7a3f2023916d8">Open in Binance</a></section>
+</div>
+</main>
+<footer><div class="wrap"><span>DreamCapture by Aung Mon Chan</span><a href="../">Back to DreamCapture</a></div></footer>
+<script>
+(function(){
+var r=[].slice.call(document.querySelectorAll('input[name=way]')),s=[].slice.call(document.querySelectorAll('[data-way]'));
+function show(k){r.forEach(function(x){x.checked=x.value===k});s.forEach(function(x){x.hidden=x.dataset.way!==k})}
+r.forEach(function(x){x.onchange=function(){show(x.value)}});
+var z='';try{z=Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){}
+var k={'Asia/Bangkok':'thai','Asia/Yangon':'kbz','Asia/Rangoon':'kbz'}[z];
+if(r.some(function(x){return x.value===k}))show(k);
+})();
+</script>
+<script>(function(){var h=document.documentElement,t,show=function(){h.classList.add('bar');clearTimeout(t);t=setTimeout(function(){h.classList.remove('bar')},900)};
+addEventListener('scroll',show,{passive:true});addEventListener('mousemove',function(e){if(innerWidth-e.clientX<24)show()},{passive:true})})()</script>
+</body>
 </html>
