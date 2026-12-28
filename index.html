@@ -74,12 +74,15 @@ html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){.k1,.k2{animation:none}.mic i,.camb,.camb .room{transition:none}}
 .shapes button{border:1px solid #2d3352;background:#121524;color:#dfe3f5}.shapes button[aria-pressed=true]{border-color:#8fb8ff;background:#1c2744;color:#fff}
 .only-on,.only-off{display:contents}#try:not(.keyson) .only-on,#try.keyson .only-off{display:none}
+.top{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}html{scroll-padding-top:76px}
+@media (max-width:760px){.cta{padding:26px 22px!important}.ctab{width:100%}.ctab>a{flex:1 1 100%;display:block!important;box-sizing:border-box}.cta .ctab{flex-direction:column-reverse;align-items:stretch!important;gap:6px!important}.top header{padding:10px 18px!important}}
 </style>
 </head>
 <body>
 <div style="background: #07080f; color: #f3f4fb; font-family: Geist, -apple-system, system-ui, sans-serif; font-size: 17px; line-height: 1.55; overflow-x: clip">
 
-<header style="max-width: 1240px; margin: 0 auto; padding: 22px 24px; display: flex; align-items: center; gap: 20px; box-sizing: border-box">
+<div class="top" style="position: sticky; top: 0; z-index: 20; background: rgba(7,8,15,.9)">
+<header style="max-width: 1240px; margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; gap: 20px; box-sizing: border-box">
 <a href="#" style="display: flex; align-items: center; gap: 12px; color: #f3f4fb; text-decoration: none; font-weight: 600; font-size: 18px"><img src="img/icon.png" width="256" height="256" alt="" style="width: 36px; height: 36px">DreamCapture</a>
 <nav class="navlinks" aria-label="Main" style="display: flex; gap: 6px; margin-left: 20px; font-size: 15px">
 <a href="#try" style="color: #c3c7dc; text-decoration: none; padding: 11px 12px">Try it</a>
@@ -89,6 +92,7 @@ html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 </nav>
 <a href="https://github.com/aungmonchan/DreamCapture/releases/latest/download/DreamCapture.dmg" data-dl style="margin-left: auto; background: #f3f4fb; color: #07080f; text-decoration: none; font-weight: 600; font-size: 15px; padding: 11px 20px; border-radius: 999px; white-space: nowrap"><span class="mac">Download</span><span class="ph">Send to my Mac</span></a>
 </header>
+</div>
 
 <main id="top">
 <section style="max-width: 1240px; margin: 0 auto; padding: 56px 24px 0; box-sizing: border-box">
@@ -220,6 +224,10 @@ html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 </div>
 </div>
 </div>
+<div class="cta" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 40px; margin-top: 56px; padding: 34px 38px; background: #121524; border: 1px solid #2d3352; border-radius: 22px; box-sizing: border-box">
+<div style="flex: 1 1 340px"><h3 style="margin: 0; font-size: 28px; line-height: 1.15; letter-spacing: -.02em; font-weight: 600; text-wrap: balance">Now try it on your own video</h3><p style="margin: 8px 0 0; color: #c3c7dc; text-wrap: pretty">Record something short. Open it in the editor and the zooms are already there.</p></div>
+<div class="ctab" style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 26px"><a href="#tools" style="color: #dfe3f5; font-weight: 500; font-size: 16px; padding: 11px 0; text-align: center">See all features</a><a href="https://github.com/aungmonchan/DreamCapture/releases/latest/download/DreamCapture.dmg" data-dl style="background: #a9b6ff; color: #07080f; text-decoration: none; font-weight: 600; font-size: 17px; padding: 14px 26px; border-radius: 999px; text-align: center; white-space: nowrap"><span class="mac">Download for Mac</span><span class="ph">Send the link to my Mac</span></a></div>
+</div>
 </section>
 
 <section id="tools" style="max-width: 1240px; margin: 0 auto; padding: 160px 24px 0; box-sizing: border-box">
@@ -335,17 +343,25 @@ html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 </div>
 </div>
 </div>
+<div class="cta" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 40px; margin-top: 72px; padding: 34px 38px; background: #121524; border: 1px solid #2d3352; border-radius: 22px; box-sizing: border-box">
+<div style="flex: 1 1 340px"><h3 style="margin: 0; font-size: 28px; line-height: 1.15; letter-spacing: -.02em; font-weight: 600; text-wrap: balance">One app, all of it included</h3><p style="margin: 8px 0 0; color: #c3c7dc; text-wrap: pretty">There is no account to create. Install it in three short steps, then press record.</p></div>
+<div class="ctab" style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 26px"><a href="feedback/" style="color: #dfe3f5; font-weight: 500; font-size: 16px; padding: 11px 0; text-align: center">Missing something? Tell us</a><a href="https://github.com/aungmonchan/DreamCapture/releases/latest/download/DreamCapture.dmg" data-dl style="background: #a9b6ff; color: #07080f; text-decoration: none; font-weight: 600; font-size: 17px; padding: 14px 26px; border-radius: 999px; text-align: center; white-space: nowrap"><span class="mac">Download for Mac</span><span class="ph">Send the link to my Mac</span></a></div>
+</div>
 </section>
 
 <section class="gap" style="margin-top: 160px; background: #a9b6ff; color: #07080f">
 <div style="max-width: 1240px; margin: 0 auto; padding: 96px 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 28px 80px; align-items: end">
 <h2 style="margin: 0; flex: 1 1 480px; font-size: clamp(38px, 5.6vw, 78px); line-height: .99; letter-spacing: -.045em; font-weight: 600; text-wrap: balance">Your recordings stay on your Mac</h2>
 <p style="margin: 0; flex: 1 1 340px; max-width: 480px; font-size: 19px; text-wrap: pretty">Noise reduction, text recognition and camera background blur all run on your own computer. Nothing you record is uploaded, and there is no account to create. The app goes online to check for updates, to fetch news from its makers, and to send anonymous counts of which features are used. You can turn the counts off in Preferences.</p>
+<div class="ctab" style="flex: 1 1 100%"><a href="https://github.com/aungmonchan/DreamCapture/releases/latest/download/DreamCapture.dmg" data-dl style="display: inline-block; background: #07080f; color: #f3f4fb; text-decoration: none; font-weight: 600; font-size: 17px; padding: 14px 26px; border-radius: 999px; text-align: center; white-space: nowrap"><span class="mac">Download for Mac</span><span class="ph">Send the link to my Mac</span></a></div>
 </div>
 </section>
 
 <section id="install" style="max-width: 1240px; margin: 0 auto; padding: 140px 24px 0; box-sizing: border-box">
+<div class="ctab" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 40px">
 <h2 style="margin: 0; font-size: clamp(34px, 4.6vw, 62px); line-height: 1.03; letter-spacing: -.035em; font-weight: 600">Install it in three steps</h2>
+<a href="https://github.com/aungmonchan/DreamCapture/releases/latest/download/DreamCapture.dmg" data-dl style="background: #a9b6ff; color: #07080f; text-decoration: none; font-weight: 600; font-size: 17px; padding: 14px 26px; border-radius: 999px; text-align: center; white-space: nowrap"><span class="mac">Download for Mac</span><span class="ph">Send the link to my Mac</span></a>
+</div>
 <ol style="list-style: none; margin: 48px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 36px 48px">
 <li><span style="font: 500 44px/1 'Geist Mono', ui-monospace, monospace; color: #a9b6ff">1</span><h3 style="margin: 18px 0 8px; font-size: 22px; font-weight: 600">Drag it to Applications</h3><p style="margin: 0; color: #c3c7dc; text-wrap: pretty">Open the file you downloaded and drag DreamCapture into the Applications folder.</p></li>
 <li><span style="font: 500 44px/1 'Geist Mono', ui-monospace, monospace; color: #a9b6ff">2</span><h3 style="margin: 18px 0 8px; font-size: 22px; font-weight: 600">Approve it once</h3><p style="margin: 0; color: #c3c7dc; text-wrap: pretty">Open the app and click Done on the warning. Then go to System Settings, Privacy &amp; Security, and click Open Anyway. macOS asks because the app isn't from the App Store.</p></li>
