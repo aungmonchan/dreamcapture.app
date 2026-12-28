@@ -12,6 +12,7 @@
 <link rel="preload" href="../fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:Geist;src:url(../fonts/geist.woff2) format("woff2");font-weight:100 900;font-display:swap}
+html{color-scheme:dark;background:#07080f;scrollbar-width:thin;scrollbar-color:transparent transparent}html.bar{scrollbar-color:#3a4166 transparent}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:#07080f;color:#f3f4fb;font:17px/1.55 Geist,-apple-system,"Myanmar Sangam MN","Noto Sans Myanmar",system-ui,sans-serif;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
 a{color:#a9b6ff}a:hover{color:#fff}
@@ -94,5 +95,7 @@ f.onsubmit=function(x){
 d.querySelector('.go').onclick=function(){d.hidden=true;f.hidden=false;f.text.focus()};
 })();
 </script>
+<script>(function(){var h=document.documentElement,t,show=function(){h.classList.add('bar');clearTimeout(t);t=setTimeout(function(){h.classList.remove('bar')},900)};
+addEventListener('scroll',show,{passive:true});addEventListener('mousemove',function(e){if(innerWidth-e.clientX<24)show()},{passive:true})})()</script>
 </body>
 </html>
