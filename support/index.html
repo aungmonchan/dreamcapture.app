@@ -40,7 +40,7 @@ textarea{min-height:170px;resize:vertical;line-height:1.6}textarea:focus,.in:foc
 .done h2{margin:0 0 8px;font-size:30px;letter-spacing:-.03em;font-weight:600}.done p{margin:0 0 24px;color:#c3c7dc}[hidden]{display:none!important}
 footer{border-top:1px solid #20243c;font-size:15px;color:#a2a8c4}footer .wrap{padding-top:26px;padding-bottom:26px;display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between}
 @media(max-width:860px){main{grid-template-columns:minmax(0,1fr);padding-top:28px!important;padding-bottom:72px!important;gap:32px}form,.done{padding:20px;border-radius:24px}.go{width:100%}.kinds label{font-size:14px}}
-.kinds{grid-template-columns:repeat(3,minmax(0,1fr));margin:0 0 28px}
+.kinds{grid-template-columns:repeat(2,minmax(0,1fr));margin:0 0 28px}
 .pay section{text-align:center}.pay h2{margin:0;font-size:26px;letter-spacing:-.025em;font-weight:600}.pay p{margin:8px auto 22px;color:#c3c7dc;max-width:380px;text-wrap:pretty}.pay b{color:#f3f4fb;font-weight:600}
 .pay section[data-way=card]{padding:44px 0 34px}.qr{display:block;width:min(270px,100%);height:auto;margin:0 auto 22px;border-radius:20px;image-rendering:pixelated}
 a.go{display:inline-block;text-decoration:none;box-sizing:border-box}a.go:hover{color:#07080f}a.two{background:#1f2440;color:#f3f4fb}a.two:hover{background:#2d3352;color:#fff}.pay .small{margin:16px auto 0;font-size:14.5px;color:#a2a8c4}
@@ -56,9 +56,10 @@ a.go{display:inline-block;text-decoration:none;box-sizing:border-box}a.go:hover{
 <p class="note">Sent one? <a href="../feedback/?about=question">Say hello</a> so I can thank you.</p>
 </div>
 <div class="pay">
-<fieldset style="margin:0"><legend>Choose how to pay</legend><div class="kinds"><label><input type="radio" name="way" value="card" checked><span>Card or PayPal</span></label><label><input type="radio" name="way" value="thai"><span>PromptPay</span></label><label><input type="radio" name="way" value="binance"><span>Binance Pay</span></label></div></fieldset>
+<fieldset style="margin:0"><legend>Choose how to pay</legend><div class="kinds"><label><input type="radio" name="way" value="card" checked><span>Card or PayPal</span></label><label><input type="radio" name="way" value="thai"><span>Thailand Banks</span></label><label><input type="radio" name="way" value="kbz"><span>KBZPay</span></label><label><input type="radio" name="way" value="binance"><span>Binance Pay</span></label></div></fieldset>
 <section data-way="card"><h2>Card or PayPal</h2><p>Pay on Ko-fi, where you choose the amount. You don't need a Ko&#8209;fi account.</p><a class="go" href="https://ko-fi.com/aungmonchan">Open Ko-fi</a></section>
-<section data-way="thai" hidden><img class="qr" src="thai-qr.png" width="900" height="900" alt="PromptPay QR code for Aung Mon Chan"><h2>PromptPay</h2><p>Scan with any Thai banking app and type the amount. The name you see should be <b>Aung Mon Chan</b>.</p><a class="go two" href="thai-qr.png" download="DreamCapture-PromptPay.png">Save the QR code</a><p class="small">On your phone? Save it, then open it from your banking app's scanner.</p></section>
+<section data-way="thai" hidden><img class="qr" src="thai-qr.png" width="900" height="900" alt="Thai bank QR code for Aung Mon Chan"><h2>Thailand Banks</h2><p>Scan with any Thai banking app and type the amount. The name you see should be <b>Aung Mon Chan</b>.</p><a class="go two" href="thai-qr.png" download="DreamCapture-Thailand-Banks.png">Save the QR code</a><p class="small">On your phone? Save it, then open it from your banking app's scanner.</p></section>
+<section data-way="kbz" hidden><img class="qr" src="kbz-qr.png" width="882" height="882" alt="KBZPay QR code"><h2>KBZPay</h2><p>Scan with KBZPay and type the amount. The name you see should be <b>Naung Mon Oo</b>.</p><a class="go two" href="kbz-qr.png" download="DreamCapture-KBZPay.png">Save the QR code</a><p class="small">On your phone? Save it, then open it from the KBZPay scanner.</p></section>
 <section data-way="binance" hidden><img class="qr" src="binance-qr.png" width="882" height="882" alt="Binance Pay QR code for DBS Myanmar"><h2>Binance Pay</h2><p>Scan in the Binance app. The name you see should be <b>DBS Myanmar</b>.</p><a class="go two" href="https://app.binance.com/qr/dplke64980a02a1945a2a4d7a3f2023916d8">Open in Binance</a></section>
 </div>
 </main>
