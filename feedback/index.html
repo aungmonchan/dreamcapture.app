@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suggest a feature or get in touch: DreamCapture</title>
+<meta name="description" content="Suggest a feature for DreamCapture, report a problem or ask a question. English or Burmese.">
+<link rel="canonical" href="https://dreamcapture.app/feedback/">
+<meta name="theme-color" content="#07080f">
+<link rel="icon" href="../img/icon.png">
+<link rel="apple-touch-icon" href="../img/icon.png">
+<link rel="preload" href="../fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Geist;src:url(../fonts/geist.woff2) format("woff2");font-weight:100 900;font-display:swap}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#07080f;color:#f3f4fb;font:17px/1.55 Geist,-apple-system,"Myanmar Sangam MN","Noto Sans Myanmar",system-ui,sans-serif;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+a{color:#a9b6ff}a:hover{color:#fff}
+:focus-visible{outline:2px solid #a9b6ff;outline-offset:3px}
+.wrap{width:100%;max-width:1240px;margin:0 auto;padding:0 24px;box-sizing:border-box}
+header .wrap{padding-top:22px;padding-bottom:22px}
+.logo{display:inline-flex;align-items:center;gap:12px;color:#f3f4fb;text-decoration:none;font-weight:600;font-size:18px}.logo img{width:36px;height:36px}
+main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:48px 90px;align-items:start;padding-top:72px!important;padding-bottom:120px!important}
+h1{margin:0;font-size:clamp(38px,5.2vw,70px);line-height:1;letter-spacing:-.042em;font-weight:600;text-wrap:balance}
+.lead{margin:24px 0 0;color:#c3c7dc;max-width:430px;text-wrap:pretty}
+.my{margin:14px 0 0;color:#a9b6ff;line-height:1.9}
+form,.done{background:#121524;border-radius:28px;box-shadow:0 0 0 1px #2d3352;padding:30px;box-sizing:border-box}
+fieldset{border:0;margin:0 0 24px;padding:0;min-width:0}legend,label{display:block;font-weight:600;font-size:16px;padding:0;margin:0 0 10px}
+.kinds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:#0b0d18;border-radius:18px;padding:5px}
+.kinds label{margin:0;font-size:15px;font-weight:500;color:#c3c7dc;position:relative;cursor:pointer}
+.kinds input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer;width:100%;height:100%}
+.kinds span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:46px;border-radius:14px;padding:4px 8px;line-height:1.2}
+.kinds input:checked+span{background:#a9b6ff;color:#07080f;font-weight:600}.kinds input:focus-visible+span{outline:2px solid #fff;outline-offset:2px}
+textarea,.in{width:100%;box-sizing:border-box;background:#0b0d18;color:#f3f4fb;border:1px solid #2d3352;border-radius:16px;padding:14px 16px;font:inherit;margin:0 0 24px}
+textarea{min-height:170px;resize:vertical;line-height:1.6}textarea:focus,.in:focus{outline:2px solid #a9b6ff;outline-offset:0;border-color:transparent}::placeholder{color:#8a90ae;opacity:1}
+.opt{font-weight:400;color:#a2a8c4}
+.go{border:0;background:#f3f4fb;color:#07080f;font:600 17px/1 Geist,-apple-system,system-ui,sans-serif;padding:18px 30px;border-radius:999px;cursor:pointer}.go:hover{background:#fff}.go[disabled]{opacity:.55;cursor:default}
+.err{color:#ff9d9d;margin:0 0 16px}.err:empty{display:none}
+.note{margin:20px 0 0;font-size:14.5px;color:#a2a8c4;text-wrap:pretty}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.done h2{margin:0 0 8px;font-size:30px;letter-spacing:-.03em;font-weight:600}.done p{margin:0 0 24px;color:#c3c7dc}[hidden]{display:none!important}
+footer{border-top:1px solid #20243c;font-size:15px;color:#a2a8c4}footer .wrap{padding-top:26px;padding-bottom:26px;display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr);padding-top:28px!important;padding-bottom:72px!important;gap:32px}form,.done{padding:20px;border-radius:24px}.go{width:100%}.kinds label{font-size:14px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="../"><img src="../img/icon.png" width="256" height="256" alt="">DreamCapture</a></div></header>
+<main class="wrap">
+<div>
+<h1>What should we build next?</h1>
+<p class="lead">Suggest a feature, report a problem or ask a question. Your message goes straight to Aung Mon Chan, who makes DreamCapture.</p>
+<p class="my" lang="my">မြန်မာလိုလည်း ရေးနိုင်ပါတယ်။</p>
+</div>
+<div>
+<form novalidate>
+<fieldset><legend>What is it about?</legend><div class="kinds">
+<label><input type="radio" name="kind" value="idea" checked><span>Suggest a feature</span></label>
+<label><input type="radio" name="kind" value="problem"><span>Report a problem</span></label>
+<label><input type="radio" name="kind" value="question"><span>Ask a question</span></label>
+</div></fieldset>
+<label for="text">Your message</label>
+<textarea id="text" name="text" maxlength="3000" aria-describedby="err"></textarea>
+<label for="contact">Your email or Telegram <span class="opt">(only if you'd like a reply)</span></label>
+<input class="in" id="contact" name="contact" maxlength="120" autocomplete="email" autocapitalize="off" spellcheck="false">
+<div class="hp" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
+<p class="err" id="err" role="alert"></p>
+<button class="go">Send message</button>
+<p class="note">We keep your message and use your contact only to reply to you.<span id="ver" hidden></span></p>
+</form>
+<div class="done" tabindex="-1" hidden><h2>Thank you, it's sent</h2><p></p><button class="go" type="button">Send another</button></div>
+</div>
+</main>
+<footer><div class="wrap"><span>DreamCapture by Aung Mon Chan</span><a href="../">Back to DreamCapture</a></div></footer>
+<script>
+(function(){
+var S='https://dreamcapture-stats.pages.dev/message',f=document.querySelector('form'),d=document.querySelector('.done'),e=document.querySelector('#err'),b=f.querySelector('.go');
+var q=new URLSearchParams(location.search),v=/^\d+(\.\d+){1,3}$/.test(q.get('v')||'')?q.get('v'):'';
+var ask={idea:'What would you like DreamCapture to do, and when would you use it?',problem:'What happened, and what were you doing just before?',question:'What would you like to know?'};
+var hint=function(){f.text.placeholder=ask[f.kind.value]};
+if(ask[q.get('about')])f.kind.value=q.get('about');
+f.addEventListener('change',hint);hint();
+if(v){var n=document.querySelector('#ver');n.hidden=false;n.textContent=' Your app version ('+v+') is sent with it.'}
+f.onsubmit=function(x){
+ x.preventDefault();e.textContent='';
+ if(f.text.value.trim().length<5){e.textContent='Write your message first.';f.text.focus();return}
+ b.disabled=true;b.textContent='Sending…';
+ var stop=new AbortController(),t=setTimeout(function(){stop.abort()},20000);
+ fetch(S,{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',signal:stop.signal,body:JSON.stringify({kind:f.kind.value,text:f.text.value,contact:f.contact.value,website:f.website.value,from:q.get('from')==='app'?'app':'web',v:v})})
+ .then(function(r){if(r.status===429)throw 'busy';if(!r.ok)throw 0;
+  d.querySelector('p').textContent=f.contact.value.trim()?'If your message needs an answer, we\'ll reply to '+f.contact.value.trim()+'.':'Every message gets read.';
+  f.text.value='';f.hidden=true;d.hidden=false;d.focus()})
+ .catch(function(m){e.textContent=m==='busy'?'Too many messages arrived today. Please try again tomorrow.':'Your message was not sent. Check your internet and try again. Your text is still here.'})
+ .then(function(){clearTimeout(t);b.disabled=false;b.textContent='Send message'});
+};
+d.querySelector('.go').onclick=function(){d.hidden=true;f.hidden=false;f.text.focus()};
+})();
+</script>
+</body>
+</html>
