@@ -33,13 +33,14 @@ fieldset{border:0;margin:0 0 24px;padding:0;min-width:0}legend,label{display:blo
 .kinds input:checked+span{background:#a9b6ff;color:#07080f;font-weight:600}.kinds input:focus-visible+span{outline:2px solid #fff;outline-offset:2px}
 textarea,.in{width:100%;box-sizing:border-box;background:#0b0d18;color:#f3f4fb;border:1px solid #2d3352;border-radius:16px;padding:14px 16px;font:inherit;margin:0 0 24px}
 textarea{min-height:170px;resize:vertical;line-height:1.6}textarea:focus,.in:focus{outline:2px solid #a9b6ff;outline-offset:0;border-color:transparent}::placeholder{color:#8a90ae;opacity:1}
-.opt{font-weight:400;color:#a2a8c4}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}.pair>div{min-width:0}.opt{font-weight:400;color:#a2a8c4}
 .go{border:0;background:#f3f4fb;color:#07080f;font:600 17px/1 Geist,-apple-system,system-ui,sans-serif;padding:18px 30px;border-radius:999px;cursor:pointer}.go:hover{background:#fff}.go[disabled]{opacity:.55;cursor:default}
 .err{color:#ff9d9d;margin:0 0 16px}.err:empty{display:none}
 .note{margin:20px 0 0;font-size:14.5px;color:#a2a8c4;text-wrap:pretty}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .done h2{margin:0 0 8px;font-size:30px;letter-spacing:-.03em;font-weight:600}.done p{margin:0 0 24px;color:#c3c7dc}[hidden]{display:none!important}
 footer{border-top:1px solid #20243c;font-size:15px;color:#a2a8c4}footer .wrap{padding-top:26px;padding-bottom:26px;display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between}
+@media(max-width:560px){.pair{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:860px){main{grid-template-columns:minmax(0,1fr);padding-top:28px!important;padding-bottom:72px!important;gap:32px}form,.done{padding:20px;border-radius:24px}.go{width:100%}.kinds label{font-size:14px}}
 </style>
 </head>
@@ -60,12 +61,16 @@ footer{border-top:1px solid #20243c;font-size:15px;color:#a2a8c4}footer .wrap{pa
 </div></fieldset>
 <label for="text">Your message</label>
 <textarea id="text" name="text" maxlength="3000" aria-describedby="err"></textarea>
-<label for="contact">Your email or Telegram <span class="opt">(only if you'd like a reply)</span></label>
-<input class="in" id="contact" name="contact" maxlength="120" autocomplete="email" autocapitalize="off" spellcheck="false">
+<div class="pair">
+<div><label for="who">Name <span class="opt">(optional)</span></label>
+<input class="in" id="who" name="who" maxlength="80" autocomplete="name" spellcheck="false"></div>
+<div><label for="contact">Email <span class="opt">(optional)</span></label>
+<input class="in" id="contact" name="contact" inputmode="email" maxlength="120" autocomplete="email" autocapitalize="off" spellcheck="false" aria-describedby="err"></div>
+</div>
 <div class="hp" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
 <p class="err" id="err" role="alert"></p>
 <button class="go">Send message</button>
-<p class="note">We keep your message and use your contact only to reply to you.<span id="ver" hidden></span></p>
+<p class="note">Leave your email if you'd like a reply. We use your name and email only to answer you.<span id="ver" hidden></span></p>
 </form>
 <div class="done" tabindex="-1" hidden><h2>Thank you, it's sent</h2><p></p><button class="go" type="button">Send another</button></div>
 </div>
@@ -83,11 +88,14 @@ if(v){var n=document.querySelector('#ver');n.hidden=false;n.textContent=' Your a
 f.onsubmit=function(x){
  x.preventDefault();e.textContent='';
  if(f.text.value.trim().length<5){e.textContent='Write your message first.';f.text.focus();return}
+ var c=f.contact.value.trim(),nm=f.who.value.trim();
+ if(c&&!/^@\w{3,}$|^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c)){e.textContent='Check your email address, or leave it empty.';f.contact.focus();return}
  b.disabled=true;b.textContent='Sending…';
  var stop=new AbortController(),t=setTimeout(function(){stop.abort()},20000);
- fetch(S,{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',signal:stop.signal,body:JSON.stringify({kind:f.kind.value,text:f.text.value,contact:f.contact.value,website:f.website.value,from:q.get('from')==='app'?'app':'web',v:v})})
+ fetch(S,{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',signal:stop.signal,body:JSON.stringify({kind:f.kind.value,text:f.text.value,name:nm,contact:c,website:f.website.value,from:q.get('from')==='app'?'app':'web',v:v})})
  .then(function(r){if(r.status===429)throw 'busy';if(!r.ok)throw 0;
-  d.querySelector('p').textContent=f.contact.value.trim()?'If your message needs an answer, we\'ll reply to '+f.contact.value.trim()+'.':'Every message gets read.';
+  d.querySelector('h2').textContent='Thank you'+(nm?', '+nm:'')+', it\'s sent';
+  d.querySelector('p').textContent=c?'If your message needs an answer, we\'ll reply to '+c+'.':'Every message gets read.';
   f.text.value='';f.hidden=true;d.hidden=false;d.focus()})
  .catch(function(m){e.textContent=m==='busy'?'Too many messages arrived today. Please try again tomorrow.':'Your message was not sent. Check your internet and try again. Your text is still here.'})
  .then(function(){clearTimeout(t);b.disabled=false;b.textContent='Send message'});
